@@ -1,11 +1,11 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)
 
-# SQLite Database Configuration
+# Database Configuration
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///bookings.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -22,13 +22,20 @@ class Booking(db.Model):
     date = db.Column(db.String(50), nullable=False)
 
 
-# Home Route
+# Serve Frontend
 @app.route("/")
 def home():
-    return jsonify({
-        "success": True,
-        "message": "Backend Running Successfully"
-    })
+    return send_from_directory("../frontend", "index.html")
+
+
+@app.route("/style.css")
+def css():
+    return send_from_directory("../frontend", "style.css")
+
+
+@app.route("/script.js")
+def js():
+    return send_from_directory("../frontend", "script.js")
 
 
 # Create Booking API
